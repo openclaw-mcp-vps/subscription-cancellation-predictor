@@ -1,0 +1,19 @@
+// This schema is intentionally informational only.
+// Runtime persistence in this app uses filesystem JSON (`data/access-grants.json`) to avoid ORM build/codegen constraints.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model SubscriberRiskSnapshot {
+  id              String   @id @default(cuid())
+  subscriberEmail String   @unique
+  cancellationP   Float
+  riskTier        String
+  generatedAt     DateTime @default(now())
+}
